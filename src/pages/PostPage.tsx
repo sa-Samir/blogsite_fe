@@ -7,7 +7,9 @@ import { useToast } from '../components/toastContext'
 import { buttonClass } from '../components/buttonClass'
 import { Badge, Button, PageLoader, QueryError } from '../components/ui'
 import { useDeletePost, usePost } from '../hooks/posts'
+import { CommentsSection } from '../components/comments/CommentsSection'
 import { formatDate, formatDateTime, parseApiDate, wasEdited } from '../lib/date'
+import { pluralize } from '../lib/text'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -63,6 +65,14 @@ export function PostPage() {
           {wasEdited(post.created_at, post.updated_at) && (
             <span title={formatDateTime(post.updated_at)}> · edited {formatDate(post.updated_at)}</span>
           )}
+          {post.is_published && (
+            <>
+              {' · '}
+              <a href="#comments" className="hover:underline">
+                {pluralize(post.comment_count, 'comment')}
+              </a>
+            </>
+          )}
         </p>
         {isAuthor && (
           <div className="mt-4 flex gap-2">
@@ -81,8 +91,13 @@ export function PostPage() {
         {post.content}
       </div>
 
-      {/* Comments will go here once the backend's feature/comment branch lands. */}
-      <section id="comments" aria-label="Comments" hidden />
+      {post.is_published ? (
+        <CommentsSection post={post} />
+      ) : (
+        <p className="mt-16 border-t border-stone-200 pt-10 text-sm text-stone-500">
+          Comments open once this post is published.
+        </p>
+      )}
 
       <ConfirmDialog
         open={confirming}

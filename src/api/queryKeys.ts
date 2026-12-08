@@ -9,4 +9,8 @@ export const queryKeys = {
   myPosts: (page: number) => ['myPosts', page] as const,
   allMyPosts: ['myPosts'] as const,
   verifyEmail: (token: string) => ['verifyEmail', token] as const,
+  comments: (postId: string) => ['comments', postId] as const,
+  allComments: ['comments'] as const,
+  replies: (commentId: string) => ['replies', commentId] as const,
+  allReplies: ['replies'] as const,
 }

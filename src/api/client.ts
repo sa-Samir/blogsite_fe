@@ -102,7 +102,17 @@ async function parse<T>(response: Response): Promise<T> {
     err?.error?.code ?? (response.status >= 500 ? 'internal_error' : 'unknown_error'),
     err?.message ?? (response.status >= 500 ? 'Something went wrong on our side.' : `Request failed (${response.status})`),
     err?.error?.details ?? [],
+    parseRetryAfter(response.headers.get('Retry-After')),
   )
+}
+
+/** Retry-After is seconds (what this backend sends) or an HTTP date. */
+function parseRetryAfter(value: string | null): number | null {
+  if (!value) return null
+  const seconds = Number(value)
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds
+  const date = Date.parse(value)
+  return Number.isNaN(date) ? null : Math.max(0, Math.ceil((date - Date.now()) / 1000))
 }
 
 // ---------------------------------------------------------------------------

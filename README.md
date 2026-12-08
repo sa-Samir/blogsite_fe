@@ -69,6 +69,7 @@ cp .env.example .env
 - **`src/auth/AuthProvider.tsx`**: restores the session on load (`/users/me`), handles login, logout and log-out-everywhere, and clears the query cache when the session ends.
 - **Timestamps** come from the API without a time zone and are read as UTC (`src/lib/date.ts`).
 - **Post text is plain text**: it is rendered with `white-space: pre-wrap` and never as HTML.
+- **Comments** (`src/components/comments/`, `src/hooks/comments.ts`): shown on published posts, oldest first, 20 at a time. Replies are one level deep, collapsed behind "View N replies" and loaded on demand. Only logged-in users with a **verified** email see the comment box. Others get a log-in or "confirm your email" prompt. You can edit your own comments. Comment authors and the post's author can delete them. A deleted comment that has replies shows as "[deleted]" with its replies kept. After a 429 (over 5 comments a minute), the Comment button counts down `Retry-After`.
 - **Edit by id:** the API only reads posts by slug, so `/posts/:id/edit` uses the post passed in router state, or searches `/users/me/posts`.
 
 ## Layout
@@ -86,7 +87,6 @@ src/
 
 ## Waiting on the backend
 
-- **Comments:** `PostPage` has an empty `#comments` section ready for when `feature/comment` lands.
 - **Verification emails** still link to the API (`127.0.0.1:8000/api/v1/auth/verify-email?...`), which shows JSON. They should point at `http://localhost:5173/verify-email?token=...` instead, using a `FRONTEND_URL` setting in `app/mailer.py`.
 - A `GET /posts/by-id/{id}` endpoint would make the edit page simpler.
 - Timestamps with a time-zone suffix would remove the workaround in `src/lib/date.ts`.

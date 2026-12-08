@@ -264,6 +264,79 @@ export interface paths {
         patch: operations["update_post_api_v1_posts__post_id__patch"];
         trace?: never;
     };
+    "/api/v1/posts/{post_id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Comments
+         * @description Top-level comments on a post, oldest first (reads like a conversation).
+         *
+         *     Each has a reply_count; load the replies with GET /comments/{id}/replies.
+         */
+        get: operations["list_comments_api_v1_posts__post_id__comments_get"];
+        put?: never;
+        /**
+         * Create Comment
+         * @description Comment on a post, or reply by sending parent_id.
+         */
+        post: operations["create_comment_api_v1_posts__post_id__comments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{comment_id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Replies
+         * @description Replies to one top-level comment, oldest first.
+         */
+        get: operations["list_replies_api_v1_comments__comment_id__replies_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{comment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Comment
+         * @description Delete a comment. Allowed for its author and for the post's author.
+         *
+         *     - No replies: the row is removed.
+         *     - Has replies: "soft delete". The row stays, marked deleted with its text
+         *       wiped, so the replies keep their place under a "[deleted]" comment.
+         *     - Deleting the LAST reply under an already-deleted comment removes that
+         *       empty "[deleted]" comment too, so it doesn't hang around forever.
+         */
+        delete: operations["delete_comment_api_v1_comments__comment_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Comment */
+        patch: operations["update_comment_api_v1_comments__comment_id__patch"];
+        trace?: never;
+    };
     "/api": {
         parameters: {
             query?: never;
@@ -331,11 +404,71 @@ export interface components {
             /** Username */
             username: string;
         };
+        /**
+         * CommentCreate
+         * @description Body for POST /posts/{post_id}/comments.
+         */
+        CommentCreate: {
+            /** Content */
+            content: string;
+            /** Parent Id */
+            parent_id?: string | null;
+        };
+        /**
+         * CommentRead
+         * @description What the API returns for a comment.
+         *
+         *     A deleted comment that still has replies is returned with
+         *     deleted=true and content/author set to null, so the frontend can show
+         *     "[deleted]" with the replies still underneath.
+         */
+        CommentRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Post Id
+             * Format: uuid
+             */
+            post_id: string;
+            /** Parent Id */
+            parent_id: string | null;
+            /** Content */
+            content: string | null;
+            author: components["schemas"]["AuthorRead"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Edited */
+            edited: boolean;
+            /** Deleted */
+            deleted: boolean;
+            /** Reply Count */
+            reply_count: number;
+        };
+        /**
+         * CommentUpdate
+         * @description Body for PATCH /comments/{id}. Only the text can change.
+         */
+        CommentUpdate: {
+            /** Content */
+            content: string;
+        };
         /** Envelope[ApiVersions] */
         Envelope_ApiVersions_: {
             /** Message */
             message: string;
             data: components["schemas"]["ApiVersions"];
+        };
+        /** Envelope[CommentRead] */
+        Envelope_CommentRead_: {
+            /** Message */
+            message: string;
+            data: components["schemas"]["CommentRead"];
         };
         /** Envelope[NoneType] */
         Envelope_NoneType_: {
@@ -343,6 +476,12 @@ export interface components {
             message: string;
             /** Data */
             data: null;
+        };
+        /** Envelope[Page[CommentRead]] */
+        Envelope_Page_CommentRead__: {
+            /** Message */
+            message: string;
+            data: components["schemas"]["Page_CommentRead_"];
         };
         /** Envelope[Page[PostRead]] */
         Envelope_Page_PostRead__: {
@@ -410,6 +549,17 @@ export interface components {
              */
             password: string;
         };
+        /** Page[CommentRead] */
+        Page_CommentRead_: {
+            /** Items */
+            items: components["schemas"]["CommentRead"][];
+            /** Total */
+            total: number;
+            /** Skip */
+            skip: number;
+            /** Limit */
+            limit: number;
+        };
         /** Page[PostRead] */
         Page_PostRead_: {
             /** Items */
@@ -471,6 +621,11 @@ export interface components {
              */
             updated_at: string;
             author: components["schemas"]["AuthorRead"];
+            /**
+             * Comment Count
+             * @default 0
+             */
+            comment_count: number;
         };
         /**
          * PostUpdate
@@ -996,6 +1151,179 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_PostRead_"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_comments_api_v1_posts__post_id__comments_get: {
+        parameters: {
+            query?: {
+                /** @description How many results to skip */
+                skip?: number;
+                /** @description Max results to return (1-100) */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_CommentRead__"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_comment_api_v1_posts__post_id__comments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CommentRead_"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_replies_api_v1_comments__comment_id__replies_get: {
+        parameters: {
+            query?: {
+                /** @description How many results to skip */
+                skip?: number;
+                /** @description Max results to return (1-100) */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                comment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_CommentRead__"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_comment_api_v1_comments__comment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_NoneType_"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    update_comment_api_v1_comments__comment_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CommentRead_"];
                 };
             };
             /** @description Validation error */

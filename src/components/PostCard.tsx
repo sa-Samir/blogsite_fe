@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import type { PostRead } from '../api/types'
 import { formatRelative, parseApiDate } from '../lib/date'
-import { excerpt } from '../lib/text'
+import { excerpt, pluralize } from '../lib/text'
 
 export function PostCard({ post, showAuthor = true }: { post: PostRead; showAuthor?: boolean }) {
   return (
@@ -21,6 +21,14 @@ export function PostCard({ post, showAuthor = true }: { post: PostRead; showAuth
           </>
         )}
         <time dateTime={parseApiDate(post.created_at).toISOString()}>{formatRelative(post.created_at)}</time>
+        {post.comment_count > 0 && (
+          <>
+            {' · '}
+            <Link to={`/posts/${post.slug}#comments`} className="hover:underline">
+              {pluralize(post.comment_count, 'comment')}
+            </Link>
+          </>
+        )}
       </p>
       <p className="mt-3 line-clamp-3 whitespace-pre-line text-stone-700">{excerpt(post.content)}</p>
     </article>

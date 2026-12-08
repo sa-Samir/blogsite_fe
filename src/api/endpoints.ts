@@ -1,5 +1,15 @@
 import { api } from './client'
-import type { Page, PostCreate, PostRead, PostUpdate, Token, UserCreate, UserRead } from './types'
+import type {
+  CommentCreate,
+  CommentRead,
+  Page,
+  PostCreate,
+  PostRead,
+  PostUpdate,
+  Token,
+  UserCreate,
+  UserRead,
+} from './types'
 
 export type PageParams = { skip?: number; limit?: number }
 
@@ -30,4 +40,20 @@ export const postsApi = {
   update: (id: string, body: PostUpdate) =>
     api<PostRead>(`/posts/${id}`, { method: 'PATCH', body, auth: 'required' }),
   remove: (id: string) => api<null>(`/posts/${id}`, { method: 'DELETE', auth: 'required' }),
+}
+
+export const commentsApi = {
+  /** Top-level comments on a published post, oldest first. */
+  list: (postId: string, { skip, limit }: PageParams, signal?: AbortSignal) =>
+    api<Page<CommentRead>>(`/posts/${postId}/comments`, { query: { skip, limit }, signal }),
+  /** Replies to one top-level comment, oldest first. */
+  replies: (commentId: string, { skip, limit }: PageParams, signal?: AbortSignal) =>
+    api<Page<CommentRead>>(`/comments/${commentId}/replies`, { query: { skip, limit }, signal }),
+  /** Needs a verified email. A parent_id that is itself a reply is attached to its top-level comment. */
+  create: (postId: string, body: CommentCreate) =>
+    api<CommentRead>(`/posts/${postId}/comments`, { method: 'POST', body, auth: 'required' }),
+  update: (commentId: string, content: string) =>
+    api<CommentRead>(`/comments/${commentId}`, { method: 'PATCH', body: { content }, auth: 'required' }),
+  /** Allowed for the comment's author and the post's author. */
+  remove: (commentId: string) => api<null>(`/comments/${commentId}`, { method: 'DELETE', auth: 'required' }),
 }

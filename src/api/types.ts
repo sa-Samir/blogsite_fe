@@ -12,6 +12,9 @@ export type PostUpdate = Schemas['PostUpdate']
 export type Token = Schemas['Token']
 export type UserCreate = Schemas['UserCreate']
 export type LoginRequest = Schemas['LoginRequest']
+export type CommentRead = Schemas['CommentRead']
+export type CommentCreate = Schemas['CommentCreate']
+export type CommentUpdate = Schemas['CommentUpdate']
 
 export type Page<T> = { items: T[]; total: number; skip: number; limit: number }
 

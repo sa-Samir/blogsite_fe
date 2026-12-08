@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     ? { [apiBase]: { target: proxyTarget, changeOrigin: true } }
     : {}
 
-  return {
+  return { 
     plugins: [react(), tailwindcss(), htmlTitle(appName)],
     server: { port, strictPort: true, proxy },
     preview: { port, proxy },

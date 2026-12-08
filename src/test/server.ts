@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { API_BASE } from '../api/client'
-import type { PostRead, UserRead } from '../api/types'
+import type { CommentRead, PostRead, UserRead } from '../api/types'
 
 // Follows VITE_API_BASE_URL, resolved against jsdom's origin.
 export const API = new URL(API_BASE, window.location.origin).href.replace(/\/$/, '')
@@ -24,6 +24,26 @@ export function makePost(overrides: Partial<PostRead> = {}): PostRead {
     created_at: '2026-12-01T08:00:00',
     updated_at: '2026-12-01T08:00:00',
     author: { id: alice.id, username: alice.username },
+    comment_count: 0,
+    ...overrides,
+  }
+}
+
+export const bob = { id: '33333333-3333-3333-3333-333333333333', username: 'bob' }
+
+let commentSeq = 0
+export function makeComment(overrides: Partial<CommentRead> = {}): CommentRead {
+  commentSeq++
+  return {
+    id: `c0000000-0000-0000-0000-${String(commentSeq).padStart(12, '0')}`,
+    post_id: makePost().id,
+    parent_id: null,
+    content: `Comment ${commentSeq}`,
+    author: bob,
+    created_at: '2026-12-02T09:00:00',
+    edited: false,
+    deleted: false,
+    reply_count: 0,
     ...overrides,
   }
 }
