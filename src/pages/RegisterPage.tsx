@@ -66,7 +66,7 @@ export function RegisterPage() {
           Create account
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-600">
+      <p className="mt-6 text-center text-sm text-fg-muted">
         Already have an account?{' '}
         <Link to={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} className="font-medium underline">
           Log in

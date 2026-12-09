@@ -42,21 +42,21 @@ export function CommentItem({ comment, post, onReply }: Props) {
     <article id={`comment-${comment.id}`} className="group" aria-label={comment.author ? `Comment by ${comment.author.username}` : 'Deleted comment'}>
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         {comment.author ? (
-          <Link to={`/u/${comment.author.username}`} className="font-medium text-stone-900 hover:underline">
+          <Link to={`/u/${comment.author.username}`} className="font-medium text-fg hover:underline">
             {comment.author.username}
           </Link>
         ) : (
-          <span className="font-medium text-stone-500">[deleted]</span>
+          <span className="font-medium text-fg-muted">[deleted]</span>
         )}
         {byPostAuthor && <Badge>Author</Badge>}
         <time
           dateTime={parseApiDate(comment.created_at).toISOString()}
           title={formatDateTime(comment.created_at)}
-          className="text-stone-500"
+          className="text-fg-muted"
         >
           {formatRelative(comment.created_at)}
         </time>
-        {comment.edited && !comment.deleted && <span className="text-stone-500">(edited)</span>}
+        {comment.edited && !comment.deleted && <span className="text-fg-muted">(edited)</span>}
       </header>
 
       {editing ? (
@@ -74,26 +74,26 @@ export function CommentItem({ comment, post, onReply }: Props) {
           />
         </div>
       ) : comment.deleted ? (
-        <p className="mt-1 text-sm italic text-stone-500">This comment was deleted.</p>
+        <p className="mt-1 text-sm italic text-fg-muted">This comment was deleted.</p>
       ) : (
         // Plain text from the API: never render it as HTML.
-        <p className="mt-1 whitespace-pre-wrap break-words text-stone-800">{comment.content}</p>
+        <p className="mt-1 whitespace-pre-wrap break-words text-fg">{comment.content}</p>
       )}
 
       {!editing && (onReply || canEdit || canDelete) && !comment.deleted && (
         <div className="mt-1 flex gap-3 text-sm">
           {onReply && (
-            <button className="font-medium text-stone-600 hover:text-stone-900" onClick={() => onReply(comment)}>
+            <button className="font-medium text-fg-muted hover:text-fg" onClick={() => onReply(comment)}>
               Reply
             </button>
           )}
           {canEdit && (
-            <button className="text-stone-600 hover:text-stone-900" onClick={() => setEditing(true)}>
+            <button className="text-fg-muted hover:text-fg" onClick={() => setEditing(true)}>
               Edit
             </button>
           )}
           {canDelete && (
-            <button className="text-red-700 hover:text-red-900" onClick={() => setConfirmingDelete(true)}>
+            <button className="text-danger hover:text-danger/80" onClick={() => setConfirmingDelete(true)}>
               Delete
             </button>
           )}

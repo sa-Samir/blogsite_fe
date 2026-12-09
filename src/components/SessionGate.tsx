@@ -16,7 +16,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <h1 className="text-xl font-semibold">Can't restore your session</h1>
-        <p className="mt-2 text-stone-600">{errorMessage(error)}</p>
+        <p className="mt-2 text-fg-muted">{errorMessage(error)}</p>
         <div className="mt-6 flex justify-center gap-2">
           <Button onClick={retry}>Try again</Button>
           <Button variant="secondary" onClick={() => void logout()}>

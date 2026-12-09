@@ -9,8 +9,8 @@ export function ErrorPage() {
   console.error(error)
   return (
     <div className="mx-auto max-w-md px-4 py-24 text-center">
-      <h1 className="text-2xl font-bold">Something went wrong</h1>
-      <p className="mt-2 text-stone-600">An unexpected error happened. Reloading the page usually helps.</p>
+      <h1 className="text-3xl font-semibold">Something went wrong</h1>
+      <p className="mt-2 text-fg-muted">An unexpected error happened. Reloading the page usually helps.</p>
       <div className="mt-6 flex justify-center gap-2">
         <button className={buttonClass('primary')} onClick={() => window.location.reload()}>
           Reload

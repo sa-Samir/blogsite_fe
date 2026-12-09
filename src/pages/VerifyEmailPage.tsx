@@ -35,7 +35,7 @@ export function VerifyEmailPage() {
 
   return (
     <div className="mx-auto max-w-md text-center">
-      <h1 className="text-2xl font-bold tracking-tight">Confirm your email</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Confirm your email</h1>
       <div className="mt-6 text-left">
         {!token ? (
           <Alert>This link is missing its token. Open the link from your email again.</Alert>

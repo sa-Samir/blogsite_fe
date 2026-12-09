@@ -87,8 +87,8 @@ export function CommentForm({
         rows={3}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`block w-full rounded-md border bg-white px-3 py-2 text-sm leading-relaxed shadow-xs outline-none [field-sizing:content] min-h-20 focus:ring-2 ${
-          error ? 'border-red-500 focus:ring-red-200' : 'border-stone-300 focus:border-stone-500 focus:ring-stone-200'
+        className={`block w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm leading-relaxed outline-none [field-sizing:content] min-h-20 focus:ring-2 ${
+          error ? 'border-danger focus:ring-danger/25' : 'border-line-strong focus:border-accent focus:ring-accent/25'
         }`}
       />
       <div className="flex flex-wrap items-center gap-2">
@@ -101,13 +101,13 @@ export function CommentForm({
           </Button>
         )}
         {showCounter && (
-          <span className={`ml-auto text-xs ${tooLong ? 'text-red-600' : 'text-stone-500'}`}>
+          <span className={`ml-auto text-xs ${tooLong ? 'text-danger' : 'text-fg-muted'}`}>
             {value.length}/{COMMENT_MAX_LENGTH}
           </span>
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-red-600">
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

@@ -17,9 +17,9 @@ export function CommentsSection({ post }: { post: PostRead }) {
   const count = post.comment_count
 
   return (
-    <section id="comments" aria-labelledby="comments-heading" className="mt-16 border-t border-stone-200 pt-10">
-      <h2 id="comments-heading" className="text-xl font-semibold tracking-tight">
-        Comments{count > 0 && <span className="ml-2 text-stone-500">{count}</span>}
+    <section id="comments" aria-labelledby="comments-heading" className="mt-16 border-t border-line pt-10">
+      <h2 id="comments-heading" className="text-2xl font-semibold tracking-tight">
+        Comments{count > 0 && <span className="ml-2 text-fg-muted">{count}</span>}
       </h2>
 
       <div className="mt-5">
@@ -37,15 +37,15 @@ export function CommentsSection({ post }: { post: PostRead }) {
       </div>
 
       {comments.isPending ? (
-        <div className="py-8 text-center text-stone-500">
+        <div className="py-8 text-center text-fg-muted">
           <Spinner label="Loading comments" />
         </div>
       ) : comments.isError ? (
         <QueryErrorInline error={comments.error} onRetry={() => void comments.refetch()} />
       ) : items.length === 0 ? (
-        <p className="py-8 text-center text-sm text-stone-500">No comments yet. Start the conversation.</p>
+        <p className="py-8 text-center text-sm text-fg-muted">No comments yet. Start the conversation.</p>
       ) : (
-        <ol className="mt-4 divide-y divide-stone-200">
+        <ol className="mt-4 divide-y divide-line">
           {items.map((comment) => (
             <CommentThread key={comment.id} comment={comment} post={post} canComment={canComment} />
           ))}
@@ -74,7 +74,7 @@ function CommentPrompt() {
   if (status === 'loading') return null
   if (status === 'authenticated' && user && !user.is_verified) {
     return (
-      <p className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <p className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent">
         Confirm your email address to join the discussion. Check your inbox for the link, or resend it from{' '}
         <Link to="/settings" className="font-medium underline">
           Settings
@@ -85,7 +85,7 @@ function CommentPrompt() {
   }
   const next = encodeURIComponent(`${location.pathname}${location.search}`)
   return (
-    <p className="rounded-md border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
+    <p className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-fg-muted">
       <Link to={`/login?next=${next}`} className="font-medium underline">
         Log in
       </Link>{' '}

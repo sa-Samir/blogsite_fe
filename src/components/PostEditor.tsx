@@ -79,13 +79,13 @@ export function PostEditor({ initial, submitLabel, onSubmit, onCancel }: Props) 
         {...register('content')}
       />
       <label className="flex items-center gap-3 text-sm">
-        <input type="checkbox" className="size-4 accent-stone-900" {...register('is_published')} />
+        <input type="checkbox" className="size-4 accent-accent" {...register('is_published')} />
         <span>
           <span className="font-medium">Published</span>
-          <span className="block text-stone-500">Unpublished posts are drafts that only you can see.</span>
+          <span className="block text-fg-muted">Unpublished posts are drafts that only you can see.</span>
         </span>
       </label>
-      <div className="flex gap-2 border-t border-stone-200 pt-6">
+      <div className="flex gap-2 border-t border-line pt-6">
         <Button type="submit" loading={isSubmitting}>
           {submitLabel}
         </Button>

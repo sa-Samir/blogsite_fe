@@ -31,7 +31,7 @@ export function Spinner({ small = false, label = 'Loading' }: { small?: boolean;
 
 export function PageLoader() {
   return (
-    <div className="flex justify-center py-24 text-stone-500">
+    <div className="flex justify-center py-24 text-fg-muted">
       <Spinner />
     </div>
   )
@@ -46,7 +46,7 @@ export const TextField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
     const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
     return (
       <div className="space-y-1.5">
-        <label htmlFor={inputId} className="block text-sm font-medium text-stone-800">
+        <label htmlFor={inputId} className="block text-sm font-medium text-fg">
           {label}
         </label>
         <input
@@ -54,8 +54,8 @@ export const TextField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`block w-full rounded-md border bg-white px-3 py-2 text-sm shadow-xs outline-none focus:ring-2 ${
-            error ? 'border-red-500 focus:ring-red-200' : 'border-stone-300 focus:border-stone-500 focus:ring-stone-200'
+          className={`block w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
+            error ? 'border-danger focus:ring-danger/25' : 'border-line-strong focus:border-accent focus:ring-accent/25'
           } ${className}`}
           {...props}
         />
@@ -72,7 +72,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
     const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
     return (
       <div className="space-y-1.5">
-        <label htmlFor={inputId} className="block text-sm font-medium text-stone-800">
+        <label htmlFor={inputId} className="block text-sm font-medium text-fg">
           {label}
         </label>
         <textarea
@@ -80,8 +80,8 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`block w-full rounded-md border bg-white px-3 py-2 text-base leading-relaxed shadow-xs outline-none [field-sizing:content] focus:ring-2 ${
-            error ? 'border-red-500 focus:ring-red-200' : 'border-stone-300 focus:border-stone-500 focus:ring-stone-200'
+          className={`block w-full rounded-lg border bg-surface px-3.5 py-2.5 text-base leading-relaxed outline-none [field-sizing:content] focus:ring-2 ${
+            error ? 'border-danger focus:ring-danger/25' : 'border-line-strong focus:border-accent focus:ring-accent/25'
           } ${className}`}
           {...props}
         />
@@ -94,13 +94,13 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 function FieldMessage({ id, error, hint }: { id: string; error?: string; hint?: ReactNode }) {
   if (error)
     return (
-      <p id={`${id}-error`} className="text-sm text-red-600">
+      <p id={`${id}-error`} className="text-sm text-danger">
         {error}
       </p>
     )
   if (hint)
     return (
-      <p id={`${id}-hint`} className="text-sm text-stone-500">
+      <p id={`${id}-hint`} className="text-sm text-fg-muted">
         {hint}
       </p>
     )
@@ -109,12 +109,12 @@ function FieldMessage({ id, error, hint }: { id: string; error?: string; hint?: 
 
 export function Alert({ kind = 'error', children }: { kind?: 'error' | 'info' | 'success'; children: ReactNode }) {
   const styles = {
-    error: 'border-red-200 bg-red-50 text-red-800',
-    info: 'border-sky-200 bg-sky-50 text-sky-900',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    error: 'border-danger/30 bg-danger/10 text-danger',
+    info: 'border-line-strong bg-surface text-fg',
+    success: 'border-success/30 bg-success/10 text-success',
   }[kind]
   return (
-    <div role={kind === 'error' ? 'alert' : 'status'} className={`rounded-md border px-4 py-3 text-sm ${styles}`}>
+    <div role={kind === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-4 py-3 text-sm ${styles}`}>
       {children}
     </div>
   )
@@ -125,7 +125,7 @@ export function QueryError({ error, onRetry }: { error: unknown; onRetry?: () =>
   const retryable = !isApiError(error) || error.status === 0 || error.status >= 500
   return (
     <div className="py-12 text-center">
-      <p className="text-stone-700">{errorMessage(error)}</p>
+      <p className="text-fg-muted">{errorMessage(error)}</p>
       {retryable && onRetry && (
         <Button variant="secondary" className="mt-4" onClick={onRetry}>
           Try again
@@ -137,18 +137,18 @@ export function QueryError({ error, onRetry }: { error: unknown; onRetry?: () =>
 
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'amber' | 'green' }) {
   const styles = {
-    neutral: 'bg-stone-100 text-stone-700',
-    amber: 'bg-amber-100 text-amber-900',
-    green: 'bg-emerald-100 text-emerald-900',
+    neutral: 'bg-raised text-fg-muted',
+    amber: 'bg-accent/15 text-accent',
+    green: 'bg-success/15 text-success',
   }[tone]
   return <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${styles}`}>{children}</span>
 }
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-stone-300 px-6 py-16 text-center">
-      <p className="font-medium text-stone-800">{title}</p>
-      {children && <div className="mt-2 text-sm text-stone-600">{children}</div>}
+    <div className="rounded-lg border border-dashed border-line-strong px-6 py-16 text-center">
+      <p className="font-medium text-fg">{title}</p>
+      {children && <div className="mt-2 text-sm text-fg-muted">{children}</div>}
     </div>
   )
 }

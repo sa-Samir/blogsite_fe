@@ -7,25 +7,30 @@ import { useQueryClient } from '@tanstack/react-query'
 import { config } from '../config'
 import { queryKeys } from '../api/queryKeys'
 import { useToast } from './toastContext'
+import { Logo } from './brand'
+import { CONTAINER } from './layoutClasses'
 import { buttonClass } from './buttonClass'
 import { Button } from './ui'
 
 const YEAR = new Date().getFullYear()
+const TEMPLATE_URL =
+  'https://www.figma.com/community/file/1319753406624336081/ai-blog-website-ui-template-dark-theme-produce-ui'
 
 export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded focus:bg-white focus:p-2">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:bg-accent focus:p-2 focus:text-accent-fg"
+      >
         Skip to content
       </a>
       <Header />
       <VerifyBanner />
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+      <main id="main" className={`${CONTAINER} flex-1 py-10 sm:py-14`}>
         <Outlet />
       </main>
-      <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-500">
-        {config.appName} · {YEAR}
-      </footer>
+      <Footer />
       <ScrollRestoration />
     </div>
   )
@@ -37,7 +42,9 @@ function Header() {
   const toast = useToast()
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-md px-2.5 py-1.5 text-sm font-medium ${isActive ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900'}`
+    `rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+      isActive ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'
+    }`
 
   const onLogout = async () => {
     await logout()
@@ -46,24 +53,29 @@ function Header() {
   }
 
   return (
-    <header className="border-b border-stone-200 bg-white/80 backdrop-blur">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-        <Link to="/" className="text-lg font-bold tracking-tight">
-          {config.appName}
-        </Link>
-        <nav aria-label="Main" className="ml-auto flex flex-wrap items-center gap-1">
+    <header className="sticky top-0 z-30 border-b border-line bg-sunken/85 backdrop-blur-md">
+      <div className={`${CONTAINER} flex flex-wrap items-center gap-x-6 gap-y-2 py-3.5`}>
+        <Logo />
+        <nav aria-label="Main" className="flex items-center gap-1">
+          <NavLink to="/" end className={navClass}>
+            Home
+          </NavLink>
+          {status === 'authenticated' && (
+            <NavLink to="/dashboard" className={navClass}>
+              My posts
+            </NavLink>
+          )}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
           {status === 'authenticated' && user ? (
             <>
-              <NavLink to="/dashboard" className={navClass}>
-                My posts
-              </NavLink>
-              <NavLink to="/settings" className={navClass} title="Account settings">
+              <NavLink to="/settings" className={(state) => `${navClass(state)} hidden sm:inline-flex`} title="Account settings">
                 {user.username}
               </NavLink>
               <Button variant="ghost" onClick={onLogout}>
                 Log out
               </Button>
-              <Link to="/new" className={buttonClass('primary', 'ml-1')}>
+              <Link to="/new" className={buttonClass('primary')}>
                 Write
               </Link>
             </>
@@ -72,14 +84,102 @@ function Header() {
               <NavLink to="/login" className={navClass}>
                 Log in
               </NavLink>
-              <Link to="/register" className={buttonClass('primary', 'ml-1')}>
+              <Link to="/register" className={buttonClass('primary')}>
                 Sign up
               </Link>
             </>
           )}
-        </nav>
+        </div>
       </div>
     </header>
+  )
+}
+
+function Footer() {
+  const { status } = useAuth()
+  const linkClass = 'text-sm text-fg-muted hover:text-fg'
+  return (
+    <footer className="mt-16 border-t border-line bg-sunken">
+      <div className={`${CONTAINER} grid gap-10 py-12 sm:grid-cols-[2fr_1fr_1fr]`}>
+        <div className="space-y-3">
+          <Logo />
+          <p className="max-w-sm text-sm text-fg-muted">
+            Stories, notes and conversations from the {config.appName} community.
+          </p>
+        </div>
+        <nav aria-label="Explore" className="space-y-3">
+          <p className="text-sm font-medium text-fg">Explore</p>
+          <ul className="space-y-2">
+            <li>
+              <Link to="/" className={linkClass}>
+                Latest posts
+              </Link>
+            </li>
+            <li>
+              <Link to={status === 'authenticated' ? '/new' : '/register'} className={linkClass}>
+                Start writing
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Account" className="space-y-3">
+          <p className="text-sm font-medium text-fg">Account</p>
+          <ul className="space-y-2">
+            {status === 'authenticated' ? (
+              <>
+                <li>
+                  <Link to="/dashboard" className={linkClass}>
+                    My posts
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/settings" className={linkClass}>
+                    Settings
+                  </Link>
+                </li>
+              </>
+            ) : (
+              <>
+                <li>
+                  <Link to="/login" className={linkClass}>
+                    Log in
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/register" className={linkClass}>
+                    Sign up
+                  </Link>
+                </li>
+              </>
+            )}
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-line">
+        <div className={`${CONTAINER} flex flex-wrap justify-between gap-2 py-5 text-xs text-fg-muted`}>
+          <span>
+            © {YEAR} {config.appName}
+          </span>
+          {/* CC BY 4.0 asks for credit to the template's authors. */}
+          <span>
+            Design based on{' '}
+            <a href={TEMPLATE_URL} target="_blank" rel="noreferrer" className="underline hover:text-fg">
+              FutureTech by Produce UI
+            </a>{' '}
+            (
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noreferrer license"
+              className="underline hover:text-fg"
+            >
+              CC BY 4.0
+            </a>
+            )
+          </span>
+        </div>
+      </div>
+    </footer>
   )
 }
 
@@ -110,8 +210,8 @@ function VerifyBanner() {
   }
 
   return (
-    <div className="border-b border-amber-200 bg-amber-50">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-2.5 text-sm text-amber-900 sm:px-6">
+    <div className="border-b border-accent/30 bg-accent/10">
+      <div className={`${CONTAINER} flex flex-wrap items-center gap-3 py-2.5 text-sm text-accent`}>
         <p className="flex-1">
           Please confirm your email address. We sent a link to <strong>{user.email}</strong>.
         </p>
@@ -119,7 +219,7 @@ function VerifyBanner() {
           Resend link
         </Button>
         <button
-          className="text-amber-800 hover:text-amber-950"
+          className="text-accent hover:text-accent-hover"
           aria-label="Dismiss"
           onClick={() => {
             sessionStorage.setItem(DISMISS_KEY, '1')

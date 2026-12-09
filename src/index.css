@@ -1,8 +1,60 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/kumbh-sans";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+ * Dark theme adapted from "FutureTech – AI Blog Website UI Template" by
+ * Produce UI (CC BY 4.0). Colours sampled from the template's preview.
+ * Use these names (bg-surface, text-fg-muted, border-line, bg-accent...)
+ * instead of raw palette colours, so the theme stays in one place.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Kumbh Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-sunken: #0f0f0f; /* behind everything: footer, hero bands */
+  --color-canvas: #141414; /* page background */
+  --color-surface: #191919; /* cards, inputs, dialogs */
+  --color-raised: #1f1f1f; /* hover and pressed states */
+  --color-line: #262626; /* borders and dividers */
+  --color-line-strong: #333333;
+
+  --color-fg: #f8f8f8; /* main text */
+  --color-fg-muted: #98989a; /* secondary text (6.6:1 on canvas) */
+  --color-fg-subtle: #6b6b6d; /* decoration only, not for body text */
+
+  --color-accent: #ffd119; /* the template's yellow */
+  --color-accent-hover: #ffdc4d;
+  --color-accent-fg: #141414; /* text on yellow */
+
+  --color-danger: #f87171;
+  --color-danger-solid: #dc2626;
+  --color-success: #4ade80;
+}
+
 @layer base {
   html {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    @apply bg-canvas font-sans text-fg antialiased;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-fg-subtle;
   }
 }

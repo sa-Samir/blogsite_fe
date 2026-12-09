@@ -31,12 +31,12 @@ export function DashboardPage() {
   }
 
   return (
-    <>
+    <div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">My posts</h1>
+          <h1 className="text-4xl font-semibold tracking-tight">My posts</h1>
           {data && (
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-fg-muted">
               {data.total} {data.total === 1 ? 'post' : 'posts'}, including drafts
             </p>
           )}
@@ -60,7 +60,7 @@ export function DashboardPage() {
         </div>
       ) : (
         <>
-          <ul className={`mt-6 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white ${isPlaceholderData ? 'opacity-60' : ''}`}>
+          <ul className={`mt-6 divide-y divide-line rounded-2xl border border-line bg-surface ${isPlaceholderData ? 'opacity-60' : ''}`}>
             {data.items.map((post) => (
               <DashboardRow key={post.id} post={post} onDelete={() => setToDelete(post)} />
             ))}
@@ -80,7 +80,7 @@ export function DashboardPage() {
       >
         “{toDelete?.title}” will be removed permanently. This can't be undone.
       </ConfirmDialog>
-    </>
+    </div>
   )
 }
 
@@ -106,7 +106,7 @@ function DashboardRow({ post, onDelete }: { post: PostRead; onDelete: () => void
           </Link>
           {post.is_published ? <Badge tone="green">Published</Badge> : <Badge tone="amber">Draft</Badge>}
         </div>
-        <p className="text-xs text-stone-500">Updated {formatRelative(post.updated_at)}</p>
+        <p className="text-xs text-fg-muted">Updated {formatRelative(post.updated_at)}</p>
       </div>
       <div className="flex gap-1">
         <Link to={`/posts/${post.id}/edit`} state={{ post }} className={buttonClass('ghost', 'py-1')}>
@@ -115,7 +115,7 @@ function DashboardRow({ post, onDelete }: { post: PostRead; onDelete: () => void
         <Button variant="ghost" className="py-1" onClick={togglePublished} loading={update.isPending}>
           {post.is_published ? 'Unpublish' : 'Publish'}
         </Button>
-        <Button variant="ghost" className="py-1 text-red-700" onClick={onDelete}>
+        <Button variant="ghost" className="py-1 text-danger" onClick={onDelete}>
           Delete
         </Button>
       </div>

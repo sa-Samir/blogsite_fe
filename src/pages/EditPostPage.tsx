@@ -25,10 +25,10 @@ export function EditPostPage() {
   }
 
   return (
-    <>
+    <div className="mx-auto max-w-3xl">
       <div className="mb-8 flex items-baseline justify-between gap-4">
-        <h1 className="text-3xl font-bold tracking-tight">Edit post</h1>
-        <Link to={`/posts/${post.slug}`} className="text-sm text-stone-600 hover:underline">
+        <h1 className="text-4xl font-semibold tracking-tight">Edit post</h1>
+        <Link to={`/posts/${post.slug}`} className="text-sm text-fg-muted hover:underline">
           View post
         </Link>
       </div>
@@ -50,6 +50,6 @@ export function EditPostPage() {
           navigate(`/posts/${saved.slug}`)
         }}
       />
-    </>
+    </div>
   )
 }

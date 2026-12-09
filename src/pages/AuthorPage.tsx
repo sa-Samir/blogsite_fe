@@ -1,9 +1,12 @@
 import { useParams, useSearchParams } from 'react-router'
+import { Avatar } from '../components/Avatar'
+import { Eyebrow } from '../components/brand'
 import { Pagination } from '../components/Pagination'
-import { parsePage } from '../lib/pagination'
 import { PostCard } from '../components/PostCard'
 import { EmptyState, PageLoader, QueryError } from '../components/ui'
 import { PAGE_SIZE, usePosts } from '../hooks/posts'
+import { parsePage } from '../lib/pagination'
+import { pluralize } from '../lib/text'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function AuthorPage() {
@@ -15,24 +18,26 @@ export function AuthorPage() {
 
   return (
     <>
-      <p className="text-sm font-medium uppercase tracking-wide text-stone-500">Posts by</p>
-      <h1 className="text-3xl font-bold tracking-tight">{username}</h1>
-      {data && data.total > 0 && (
-        <p className="mt-1 text-sm text-stone-500">
-          {data.total} {data.total === 1 ? 'post' : 'posts'}
-        </p>
-      )}
+      <header className="flex flex-wrap items-center gap-6 rounded-3xl border border-line bg-sunken px-6 py-10 sm:px-10">
+        <Avatar name={username} size="lg" />
+        <div className="space-y-3">
+          <Eyebrow>Posts by</Eyebrow>
+          <h1 className="text-4xl font-semibold tracking-tight text-fg">{username}</h1>
+          {data && <p className="text-sm text-fg-muted">{pluralize(data.total, 'published post')}</p>}
+        </div>
+      </header>
+
       {isPending ? (
         <PageLoader />
       ) : isError ? (
         <QueryError error={error} onRetry={refetch} />
       ) : data.items.length === 0 ? (
-        <div className="mt-8">
+        <div className="mt-10">
           <EmptyState title={`${username} hasn't published anything yet`} />
         </div>
       ) : (
         <>
-          <div className={`mt-4 divide-y divide-stone-200 ${isPlaceholderData ? 'opacity-60' : ''}`}>
+          <div className={`mt-6 divide-y divide-line border-b border-line ${isPlaceholderData ? 'opacity-60' : ''}`}>
             {data.items.map((post) => (
               <PostCard key={post.id} post={post} showAuthor={false} />
             ))}

@@ -16,8 +16,8 @@ export function Pagination({ page, total, pageSize }: Props) {
     return `${location.pathname}${qs ? `?${qs}` : ''}`
   }
 
-  const linkClass = 'rounded-md px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-200/60'
-  const disabledClass = 'rounded-md px-3 py-1.5 text-sm text-stone-400'
+  const linkClass = 'rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-fg hover:bg-raised'
+  const disabledClass = 'rounded-lg border border-line px-4 py-2 text-sm text-fg-subtle'
 
   return (
     <nav aria-label="Pagination" className="mt-10 flex items-center justify-between">
@@ -28,7 +28,7 @@ export function Pagination({ page, total, pageSize }: Props) {
       ) : (
         <span className={disabledClass}>← Newer</span>
       )}
-      <span className="text-sm text-stone-600">
+      <span className="text-sm text-fg-muted">
         Page {page} of {pages}
       </span>
       {page < pages ? (

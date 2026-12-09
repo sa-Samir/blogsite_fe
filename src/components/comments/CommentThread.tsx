@@ -33,10 +33,10 @@ export function CommentThread({ comment, post, canComment }: Props) {
       <CommentItem comment={comment} post={post} onReply={onReply} />
 
       {(count > 0 || replyTo) && (
-        <div className="mt-3 ml-4 border-l-2 border-stone-200 pl-4 sm:ml-6">
+        <div className="mt-3 ml-4 border-l-2 border-line pl-4 sm:ml-6">
           {count > 0 && (
             <button
-              className="text-sm font-medium text-stone-600 hover:text-stone-900"
+              className="text-sm font-medium text-fg-muted hover:text-fg"
               aria-expanded={expanded}
               onClick={() => setExpanded((e) => !e)}
             >
@@ -47,13 +47,13 @@ export function CommentThread({ comment, post, canComment }: Props) {
           {expanded && (
             <>
               {replies.isPending && count > 0 ? (
-                <div className="py-3 text-stone-500">
+                <div className="py-3 text-fg-muted">
                   <Spinner small label="Loading replies" />
                 </div>
               ) : replies.isError ? (
                 <QueryErrorInline error={replies.error} onRetry={() => void replies.refetch()} />
               ) : (
-                <ul className="divide-y divide-stone-100">
+                <ul className="divide-y divide-line">
                   {items.map((reply) => (
                     <li key={reply.id} className="py-3">
                       <CommentItem comment={reply} post={post} onReply={onReply} />

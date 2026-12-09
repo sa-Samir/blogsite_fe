@@ -11,8 +11,8 @@ export function NewPostPage() {
   const toast = useToast()
 
   return (
-    <>
-      <h1 className="mb-8 text-3xl font-bold tracking-tight">New post</h1>
+    <div className="mx-auto max-w-3xl">
+      <h1 className="mb-8 text-4xl font-semibold tracking-tight">New post</h1>
       <PostEditor
         submitLabel="Save post"
         onCancel={() => navigate(-1)}
@@ -22,6 +22,6 @@ export function NewPostPage() {
           navigate(`/posts/${post.slug}`)
         }}
       />
-    </>
+    </div>
   )
 }

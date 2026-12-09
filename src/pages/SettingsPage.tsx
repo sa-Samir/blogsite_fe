@@ -50,12 +50,12 @@ export function SettingsPage() {
   }
 
   return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+    <div className="mx-auto max-w-3xl">
+      <h1 className="text-4xl font-semibold tracking-tight">Settings</h1>
 
-      <section className="mt-8 rounded-lg border border-stone-200 bg-white">
-        <h2 className="border-b border-stone-200 px-5 py-3 font-semibold">Account</h2>
-        <dl className="divide-y divide-stone-100 text-sm">
+      <section className="mt-8 rounded-2xl border border-line bg-surface">
+        <h2 className="border-b border-line px-5 py-3 font-semibold">Account</h2>
+        <dl className="divide-y divide-line text-sm">
           <Row label="Username">{user.username}</Row>
           <Row label="Email">
             <span className="flex flex-wrap items-center gap-2">
@@ -72,9 +72,9 @@ export function SettingsPage() {
         </dl>
       </section>
 
-      <section className="mt-8 rounded-lg border border-stone-200 bg-white p-5">
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-semibold">Sessions</h2>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-fg-muted">
           Log out on every device and browser where you're signed in, including this one.
         </p>
         <Button variant="danger" className="mt-4" onClick={() => setConfirmAll(true)}>
@@ -93,14 +93,14 @@ export function SettingsPage() {
       >
         You will need to log in again on every device.
       </ConfirmDialog>
-    </>
+    </div>
   )
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1 px-5 py-3 sm:grid-cols-3">
-      <dt className="text-stone-500">{label}</dt>
+      <dt className="text-fg-muted">{label}</dt>
       <dd className="sm:col-span-2">{children}</dd>
     </div>
   )
