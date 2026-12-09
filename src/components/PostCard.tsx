@@ -42,11 +42,14 @@ export function PostCard({ post, showAuthor = true }: { post: PostRead; showAuth
           <li className="rounded-full border border-line bg-surface px-3 py-1">
             {readingMinutes(post.content)} min read
           </li>
-          <li className="rounded-full border border-line bg-surface px-3 py-1">
-            <Link to={`${href}#comments`} className="hover:text-fg">
-              {pluralize(post.comment_count, 'comment')}
-            </Link>
-          </li>
+          {/* Older API versions don't send comment_count: show nothing rather than "undefined". */}
+          {typeof post.comment_count === 'number' && (
+            <li className="rounded-full border border-line bg-surface px-3 py-1">
+              <Link to={`${href}#comments`} className="hover:text-fg">
+                {pluralize(post.comment_count, 'comment')}
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
 

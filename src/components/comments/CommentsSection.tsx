@@ -14,7 +14,7 @@ export function CommentsSection({ post }: { post: PostRead }) {
   const create = useCreateComment(post.id)
   const items = flattenPages(comments.data)
   const canComment = status === 'authenticated' && !!user?.is_verified
-  const count = post.comment_count
+  const count = post.comment_count ?? 0
 
   return (
     <section id="comments" aria-labelledby="comments-heading" className="mt-16 border-t border-line pt-10">

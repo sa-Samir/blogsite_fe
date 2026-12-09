@@ -100,7 +100,7 @@ export function PostPage() {
                   <time title={formatDateTime(post.updated_at)}>{formatDate(post.updated_at)}</time>
                 </Fact>
               )}
-              {post.is_published && (
+              {post.is_published && typeof post.comment_count === 'number' && (
                 <Fact label="Comments">
                   <a href="#comments" className="hover:text-accent">
                     {pluralize(post.comment_count, 'comment')}

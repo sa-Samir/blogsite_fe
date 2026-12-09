@@ -1,3 +1,4 @@
+import type { PostRead } from './api/types'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http } from 'msw'
@@ -26,6 +27,20 @@ describe('home page', () => {
     await user.click(screen.getByRole('link', { name: /older/i }))
     expect(await screen.findByRole('link', { name: 'Post at 10' })).toBeInTheDocument()
     expect(screen.getByText('Page 2 of 3')).toBeInTheDocument()
+  })
+
+  it('shows comment counts, and hides them when an older API leaves them out', async () => {
+    const legacy = makePost({ id: 'legacy', slug: 'legacy', title: 'Legacy post' }) as Partial<PostRead>
+    delete legacy.comment_count
+    server.use(
+      http.get(`${API}/posts`, () =>
+        ok({ items: [makePost({ title: 'Quiet post' }), legacy], total: 2, skip: 0, limit: 10 }),
+      ),
+    )
+    renderApp('/')
+    expect(await screen.findByRole('link', { name: 'Legacy post' })).toBeInTheDocument()
+    expect(screen.getByText('0 comments')).toBeInTheDocument()
+    expect(screen.queryByText(/undefined/)).not.toBeInTheDocument()
   })
 
   it('shows an empty state', async () => {
